@@ -1,0 +1,51 @@
+# created-by: snowflake-apps-create; template=nextjs-template; skill-version=1.0.0
+version: 2
+
+name: SNOWFLAKE_REPORTS
+database: SNOWFLAKE_REPORTS_CATALOG
+schema: APP
+query_warehouse: ADAPTIVE_LOAD_WH
+
+runtime: node
+compute_resource: SERVERLESS
+url_prefix: snowflake-reports   # hyphen: URL prefixes allow only lowercase letters, digits and hyphens
+health_check: /status
+
+label: "Reports - Horizon Catalog"
+description: "Searchable catalog of every Snowflake-native report (SAR apps, Streamlit, Dashboards, HTML) with owners, contacts, release history, access and end-to-end data lineage."
+icon: public/icon.svg
+
+install:
+  commands:
+    - ["npm", "ci", "--include=dev"]
+
+build:
+  commands:
+    - ["npm", "run", "build"]
+    # For standalone mode
+    - ["cp", "-r", ".next/static", ".next/standalone/.next/static"]
+    - ["cp", "-r", "public", ".next/standalone/public"]
+    # Standalone includes its own node_modules. Drop the root copy, the links into it
+    # under .next/node_modules, and the build cache in .next/cache.
+    - ["rm", "-rf", "node_modules", ".next/node_modules", ".next/cache"]
+
+run:
+  command: ["node", ".next/standalone/server.js"]
+
+# Page reads run on the interactive warehouse (sub-second, high concurrency); writes (pins, edits,
+# curated sources) run on query_warehouse above, because interactive warehouses reject DML.
+environment_variables:
+  - name: READ_WAREHOUSE
+    value: REPORTS_CATALOG_IWH
+
+ignore:
+  - node_modules
+  - .env*
+  - __pycache__
+  - "*.pyc"
+  - .next
+  - .git
+  - snowflake.log
+  - output
+  - "*.tsbuildinfo"
+  - app.yml.builder

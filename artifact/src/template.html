@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="snowflake-source" content="cortex-agent-authored">
+  <title>Reports - Horizon Catalog</title>
+  <link rel="icon" type="image/svg+xml" href="__FAVICON__">
+  <link rel="apple-touch-icon" href="__FAVICON__">
+  <script type="application/json" id="snowflake-report-metadata">__METADATA__</script>
+  <style>
+  :root{color-scheme:dark}
+  __CSS__
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid var(--border);background:#121317;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="app" id="view" aria-live="polite"></main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-bg" id="modal"><div class="modal" role="dialog" aria-modal="true"></div></div>
+  <script>window.RC = window.RC || {}; window.RC.LOGO = "__FAVICON__";</script>
+  <script type="application/json" id="catalog-data">__DATA__</script>
+  <script>__JS__</script>
+</body>
+</html>

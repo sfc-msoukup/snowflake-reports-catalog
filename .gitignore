@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+.next/
+*.tsbuildinfo
+output/
+__pycache__/
+*.pyc
+
+# Local / secrets
+.env*
+snowflake.log
+.snowflake/
+.DS_Store
+
+# Generated from a real account - never commit; publish the sanitized docs/index.html instead
+artifact/reports_catalog.html
+docs/*.local.json
+
+# Internal working scripts and review notes
+.review/
+sar-app/app.yml.builder
